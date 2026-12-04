@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { profile } from "@/data/resume";
 import { btnDarkGray, btnWhite, container } from "./ui";
-import { ArrowRight, Download, GitHubIcon, LinkedInIcon, MailIcon, PlayStoreIcon } from "./icons";
+import { ArrowRight, Eye, GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon, PlayStoreIcon } from "./icons";
 
 function useTyping(words: string[]) {
   const [text, setText] = useState(words[0]);
@@ -47,11 +47,11 @@ export function Hero() {
               View my work <ArrowRight className="h-4 w-4" />
             </a>
             <a href={profile.resume} target="_blank" rel="noopener noreferrer" className={btnDarkGray}>
-              <Download className="h-4 w-4" /> Download CV
+              <Eye className="h-4 w-4" /> View CV
             </a>
           </div>
 
-          <div className="mt-10 flex items-center gap-2.5">
+          <div className="mt-10 flex flex-wrap items-center gap-2.5">
             <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={social}>
               <GitHubIcon className="h-[18px] w-[18px]" />
             </a>
@@ -63,6 +63,14 @@ export function Hero() {
             </a>
             <a href={`mailto:${profile.email}`} aria-label="Email" className={social}>
               <MailIcon className="h-[18px] w-[18px]" />
+            </a>
+            <a
+              href={`tel:${profile.phone.replace(/\s/g, "")}`}
+              aria-label={`Call ${profile.phone}`}
+              className="flex h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-black"
+            >
+              <PhoneIcon className="h-[17px] w-[17px]" />
+              <span className="whitespace-nowrap">{profile.phone}</span>
             </a>
           </div>
         </div>

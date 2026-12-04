@@ -42,14 +42,14 @@ export function Projects() {
           <h3 className="text-2xl font-bold tracking-tight">More work</h3>
         </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {projects.map((p, i) => (
             <Reveal
               as="article"
               key={p.title}
               delay={p.featured ? 0 : i * 80}
               className={`${surfaceDark} group flex flex-col overflow-hidden transition-colors hover:bg-white/[0.08] ${
-                p.featured ? "md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.05fr_1fr]" : ""
+                p.featured ? "md:col-span-2 lg:grid lg:grid-cols-[1.05fr_1fr]" : ""
               }`}
             >
               <div className={`grid place-items-center overflow-hidden bg-white/[0.04] p-7 ${p.featured ? "min-h-[300px] lg:min-h-[340px]" : "min-h-[210px]"}`}>
@@ -80,6 +80,7 @@ export function Projects() {
                     </a>
                   </div>
                 )}
+
               </div>
             </Reveal>
           ))}
@@ -97,7 +98,7 @@ function LiveAppCard({ app, delay }: { app: LiveApp; delay: number }) {
           <PlayStoreIcon className="h-3 w-3" /> Live
         </span>
         <div className="transition-transform duration-500 group-hover:scale-[1.03]">
-          {app.visual === "expense" ? <ExpenseVisual /> : <WingmailVisual />}
+          <LiveVisual kind={app.visual} />
         </div>
       </div>
 
@@ -141,6 +142,98 @@ function LiveAppCard({ app, delay }: { app: LiveApp; delay: number }) {
 }
 
 // Illustrative mock-ups (not real screenshots).
+function LiveVisual({ kind }: { kind: LiveApp["visual"] }) {
+  if (kind === "expense") return <ExpenseVisual />;
+  if (kind === "wingmail") return <WingmailVisual />;
+  if (kind === "klayonsParents") return <KlayonsParentsVisual />;
+  return <KlayonsPartnerVisual />;
+}
+
+function MockPhone({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex h-[250px] w-[150px] flex-col rounded-[26px] border-[3px] border-black bg-white p-3 shadow-xl">{children}</div>
+  );
+}
+
+function SideCard({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="hidden w-[150px] rounded-xl bg-white p-3 shadow-lg sm:block">
+      <div className="mb-1 flex items-center gap-1.5 text-[9px] text-black/45">
+        <span className="h-3 w-3 rounded bg-black" /> {title}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function KlayonsParentsVisual() {
+  const events = [
+    { name: "Art & Craft", when: "Sat · 10:00 AM" },
+    { name: "Music Class", when: "Sun · 4:30 PM" },
+    { name: "Coding for Kids", when: "Mon · 6:00 PM" },
+  ];
+  return (
+    <div className="flex items-center gap-4">
+      <MockPhone>
+        <div className="text-[9px] font-medium uppercase tracking-wider text-black/45">Hi, Parent</div>
+        <div className="text-base font-bold leading-tight">Upcoming events</div>
+        <div className="mt-2 space-y-1.5">
+          {events.map((e) => (
+            <div key={e.name} className="flex items-center gap-1.5 rounded-md bg-stone px-1.5 py-1.5">
+              <span className="h-5 w-5 shrink-0 rounded-full bg-black" />
+              <span className="leading-tight">
+                <b className="block text-[9px]">{e.name}</b>
+                <small className="block text-[7.5px] text-black/45">{e.when}</small>
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-auto rounded-full bg-black py-1.5 text-center text-[9px] font-semibold text-white">Explore</div>
+      </MockPhone>
+      <SideCard title="Subscription">
+        <div className="text-[11px] leading-snug">
+          <b>Monthly plan</b>
+        </div>
+        <div className="mt-2 rounded-full bg-black px-2 py-1 text-center text-[9px] font-semibold text-white">✓ Active</div>
+      </SideCard>
+    </div>
+  );
+}
+
+function KlayonsPartnerVisual() {
+  return (
+    <div className="flex items-center gap-4">
+      <MockPhone>
+        <div className="text-[9px] font-medium uppercase tracking-wider text-black/45">Instructor</div>
+        <div className="text-base font-bold leading-tight">Dashboard</div>
+        <div className="mt-2 grid grid-cols-2 gap-1.5">
+          {[
+            ["12", "Events"],
+            ["86", "Students"],
+          ].map(([v, l]) => (
+            <div key={l} className="rounded-md bg-stone px-1.5 py-1.5">
+              <b className="block text-sm leading-none">{v}</b>
+              <small className="text-[7.5px] text-black/45">{l}</small>
+            </div>
+          ))}
+        </div>
+        <div className="mb-1 mt-2 flex h-9 items-end gap-1">
+          {[35, 60, 45, 80, 50, 90, 70].map((h, i) => (
+            <span key={i} className="flex-1 rounded-sm bg-black" style={{ height: `${h}%`, opacity: 0.3 + h / 140 }} />
+          ))}
+        </div>
+        <div className="mt-auto rounded-full bg-black py-1.5 text-center text-[9px] font-semibold text-white">+ New event</div>
+      </MockPhone>
+      <SideCard title="Event">
+        <div className="text-[11px] leading-snug">
+          <b>Art &amp; Craft</b> · Sat 10:00 AM
+        </div>
+        <div className="mt-2 rounded-full bg-black px-2 py-1 text-center text-[9px] font-semibold text-white">✓ Published</div>
+      </SideCard>
+    </div>
+  );
+}
+
 function ExpenseVisual() {
   const rows = [
     { name: "Swiggy", via: "Google Pay", amt: "₹349" },
@@ -263,7 +356,6 @@ function Visual({ kind }: { kind: Project["visual"] }) {
         <Phone rows={2} short />
       </div>
     );
-  if (kind === "phone") return <Phone rows={4} />;
   return (
     <Terminal narrow>
       <span className={w}>df</span>

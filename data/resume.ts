@@ -7,17 +7,18 @@ export const profile = {
   roles: ["Software Developer", "App Developer", "Full Stack Developer", "Problem Solver"],
   location: "Delhi, India",
   email: "kumarvikash06182@gmail.com",
+  phone: "+91 9508644616",
   github: "https://github.com/Bikash1357",
   playStore: "https://play.google.com/store/apps/developer?id=Wingmail&hl=en",
   linkedin: "https://www.linkedin.com/in/bikash-kumar-040598229/",
-  // Put your resume PDF at public/resume.pdf
-  resume: "/resume.pdf",
+  // Resume on Google Drive (opens in a new tab)
+  resume: "https://drive.google.com/file/d/1SLeW08u4JC-8NztRqqeXMcja-o7PNR-6/view?usp=sharing",
   summary:
     "I'm a developer who builds and ships real apps. Two of my apps are live on Google Play, and I've built production mobile apps, REST APIs and ML-powered systems. I like turning ideas into software people actually use.",
 };
 
 export const stats = [
-  { value: 2, label: "Live apps on Google Play" },
+  { value: 4, label: "Live apps on Google Play" },
   { value: 3, label: "Professional roles" },
   { value: 1, suffix: "+ yr", label: "Production app development" },
   { value: 7.8, decimals: 1, label: "CGPA, B.Tech IIoT" },
@@ -48,13 +49,16 @@ export const experience = [
     role: "Full Stack Developer",
     company: "Klayons",
     date: "Jul 2025 – Present",
+    // "Label: text" points show the label in bold.
     points: [
-      "Developed and maintained Flutter-based mobile applications for Android and iOS.",
-      "Integrated RESTful APIs, implemented authentication flows and optimised app performance.",
-      "Built subscription management, user onboarding, event management and dashboard features for production apps.",
-      "Collaborated with backend developers and took part in code reviews using Git workflows.",
+      "Backend: Built a Django REST API from scratch (50+ endpoints) with multi-tenant workflows and JWT/OTP auth for parents, instructors, and societies.",
+      "Backend: Optimized PostgreSQL with indexing, caching, and query tuning, cutting API responses to under 200 ms.",
+      "Backend: Built 10 scheduled jobs for Razorpay billing, payment reminders, and daily attendance alerts via FCM.",
+      "App Development: Built the Parent and Instructor Flutter apps (Android, iOS) with 80 screens on the same backend.",
+      "App Development: Rebuilt the UI to be responsive: load speed up 40%, task time down 50%, splash time halved (3s to 1.5s).",
+      "DevOps: CI/CD with GitHub Actions, AWS, and Vercel, with automated tests.",
     ],
-    tags: ["Flutter", "Dart", "REST APIs", "Auth", "Git"],
+    tags: ["Django", "PostgreSQL", "Flutter", "REST APIs", "JWT / OTP", "Razorpay", "FCM", "GitHub Actions", "AWS", "Vercel"],
   },
   {
     role: "Full Stack Developer (Freelance)",
@@ -88,13 +92,43 @@ export type LiveApp = {
   description: string[];
   features: { title: string; text: string }[];
   tags: string[];
-  visual: "expense" | "wingmail";
+  visual: "expense" | "wingmail" | "klayonsParents" | "klayonsPartner";
   playStore: string;
   website?: string;
 };
 
 // Apps published on Google Play — shown first in the Projects section.
 export const liveApps: LiveApp[] = [
+  {
+    name: "Klayons",
+    tagline: "Parents app · Built at Klayons",
+    description: [
+      "The Klayons app for parents. A production Flutter app I build and maintain at Klayons, live on Google Play.",
+    ],
+    features: [
+      { title: "Onboarding & secure sign-in", text: "Smooth user onboarding with secure authentication flows." },
+      { title: "Subscription management", text: "Parents can view and manage their subscriptions in the app." },
+      { title: "Events & dashboard", text: "Event management and a dashboard that keeps everything in one place." },
+    ],
+    tags: ["Flutter", "Dart", "REST APIs", "Android & iOS"],
+    visual: "klayonsParents",
+    playStore: "https://play.google.com/store/apps/details?id=com.klayons.klayons&hl=en_IN",
+  },
+  {
+    name: "Klayons Partner",
+    tagline: "Instructor app · Built at Klayons",
+    description: [
+      "The Klayons app for instructors. A production Flutter app I build and maintain at Klayons, live on Google Play.",
+    ],
+    features: [
+      { title: "Instructor onboarding", text: "Onboarding and secure sign-in built for instructors." },
+      { title: "Event management", text: "Instructors can create and manage their events from the app." },
+      { title: "Dashboard", text: "A dashboard with an overview of their work on Klayons." },
+    ],
+    tags: ["Flutter", "Dart", "REST APIs", "Android & iOS"],
+    visual: "klayonsPartner",
+    playStore: "https://play.google.com/store/apps/details?id=com.klayons.klayonsinstructor&hl=en_IN",
+  },
   {
     name: "ExpenseCatch",
     tagline: "Money tracker built for UPI payments",
@@ -142,7 +176,7 @@ export type Project = {
   label: string;
   description: string[];
   tags: string[];
-  visual: "api" | "phones" | "phone" | "data";
+  visual: "api" | "phones" | "data";
   link?: string;
   featured?: boolean;
 };
@@ -168,15 +202,6 @@ export const projects: Project[] = [
       "A cross-platform event app for a University of Melbourne client. Attendees and organisers get separate role-based views, with check-in control and session and speaker management.",
     ],
     tags: ["Flutter", "Firebase", "Firestore"],
-  },
-  {
-    title: "Klayons Mobile Apps",
-    label: "Production · Klayons",
-    visual: "phone",
-    description: [
-      "Production Flutter apps for Android and iOS, including subscription management, user onboarding, event management, dashboards and secure authentication flows.",
-    ],
-    tags: ["Flutter", "REST APIs", "Auth"],
   },
   {
     title: "IBM Data Analytics Work",

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { profile } from "@/data/resume";
 import { Close, Menu } from "./icons";
 
-const links = ["About", "Skills", "Experience", "Projects", "Education", "Contact"];
+const links = ["About", "Experience", "Skills", "Projects", "Education", "Contact"];
 
 export function Navbar() {
   const [open, setOpen] = useState(false);

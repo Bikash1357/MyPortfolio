@@ -13,8 +13,7 @@ npm run dev      # http://localhost:3000
 
 All text (profile, skills, experience, projects, education) lives in [`data/resume.ts`](data/resume.ts).
 
-Before deploying:
-- Add your resume PDF as `public/resume.pdf` (the "Resume" and "Download CV" buttons link to it).
+The "Resume" and "View CV" buttons open the Google Drive link in `profile.resume`; change it there to point at a new resume.
 
 ## Deploy to Vercel
 
@@ -22,4 +21,3 @@ Before deploying:
 2. Go to [vercel.com/new](https://vercel.com/new), import the repo, and click **Deploy**. Vercel detects Next.js on its own, so no settings are needed.
 
 Or from the terminal: `npx vercel` (then `npx vercel --prod`).
-"# MyPortfolio" 

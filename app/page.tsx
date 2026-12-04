@@ -17,8 +17,8 @@ export default function Home() {
       <Stats />
       <main>
         <About />
-        <Skills />
         <Experience />
+        <Skills />
         <Projects />
         <Education />
         <Contact />

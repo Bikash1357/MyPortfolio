@@ -4,10 +4,11 @@ import { useState, type FormEvent } from "react";
 import { profile } from "@/data/resume";
 import { Reveal } from "./Reveal";
 import { SectionHeading, btnBlack, container } from "./ui";
-import { LinkedInIcon, MailIcon, PlayStoreIcon, Send } from "./icons";
+import { LinkedInIcon, MailIcon, PhoneIcon, PlayStoreIcon, Send } from "./icons";
 
 const contacts = [
   { icon: MailIcon, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+  { icon: PhoneIcon, label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
   { icon: LinkedInIcon, label: "LinkedIn", value: "Connect with me", href: profile.linkedin, external: true },
   { icon: PlayStoreIcon, label: "Google Play", value: "See my published apps", href: profile.playStore, external: true },
 ];

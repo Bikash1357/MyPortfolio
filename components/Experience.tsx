@@ -4,7 +4,7 @@ import { SectionHeading, Tag, container, surface } from "./ui";
 
 export function Experience() {
   return (
-    <section id="experience" className="sheet bg-stone pb-32 pt-24">
+    <section id="experience" className="bg-stone pb-32 pt-8">
       <div className={container}>
         <SectionHeading
           eyebrow="Experience"
@@ -43,12 +43,22 @@ export function Experience() {
                 </div>
 
                 <ul className="my-6 space-y-2.5">
-                  {job.points.map((p) => (
-                    <li key={p} className="relative pl-6 text-[15px] leading-relaxed text-black/70">
-                      <span className="absolute left-0.5 top-[0.55em] h-2 w-2 bg-black" />
-                      {p}
-                    </li>
-                  ))}
+                  {job.points.map((p) => {
+                    // "Backend: did X" → bold "Backend:" label
+                    const m = p.match(/^([A-Za-z ]{2,20}):\s(.*)$/);
+                    return (
+                      <li key={p} className="relative pl-6 text-[15px] leading-relaxed text-black/70">
+                        <span className="absolute left-0.5 top-[0.55em] h-2 w-2 bg-black" />
+                        {m ? (
+                          <>
+                            <b className="font-semibold text-black">{m[1]}:</b> {m[2]}
+                          </>
+                        ) : (
+                          p
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
 
                 <div className="flex flex-wrap gap-2">
