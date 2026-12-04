@@ -130,6 +130,11 @@ function LiveAppCard({ app, delay }: { app: LiveApp; delay: number }) {
           <a href={app.playStore} target="_blank" rel="noopener noreferrer" className={btnBlack}>
             <PlayStoreIcon className="h-4 w-4" /> Get it on Google Play
           </a>
+          {app.readme && (
+            <a href={app.readme} target="_blank" rel="noopener noreferrer" className={btnGray}>
+              GitHub README ↗
+            </a>
+          )}
           {app.website && (
             <a href={app.website} target="_blank" rel="noopener noreferrer" className={btnGray}>
               <Globe className="h-4 w-4" /> Website ↗

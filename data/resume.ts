@@ -95,6 +95,7 @@ export type LiveApp = {
   visual: "expense" | "wingmail" | "klayonsParents" | "klayonsPartner";
   playStore: string;
   website?: string;
+  readme?: string; // public GitHub repo that holds only the README
 };
 
 // Apps published on Google Play — shown first in the Projects section.
@@ -152,6 +153,7 @@ export const liveApps: LiveApp[] = [
     tags: ["Android", "Personal Finance", "UPI", "On-device processing"],
     visual: "expense",
     playStore: "https://play.google.com/store/apps/details?id=com.ExpenseCatch.expensecatch&hl=en",
+    readme: "https://github.com/Bikash1357/ExpenseCatch_readme",
   },
   {
     name: "Wingmail",
@@ -168,6 +170,7 @@ export const liveApps: LiveApp[] = [
     visual: "wingmail",
     playStore: "https://play.google.com/store/apps/details?id=com.expentureltd.wingmail",
     website: "https://wingmal.web.app/",
+    readme: "https://github.com/Bikash1357/wingmail_readme",
   },
 ];
 
