@@ -12,7 +12,7 @@ export const profile = {
   playStore: "https://play.google.com/store/apps/developer?id=Wingmail&hl=en",
   linkedin: "https://www.linkedin.com/in/bikash-kumar-040598229/",
   // Resume on Google Drive (opens in a new tab)
-  resume: "https://drive.google.com/file/d/1SLeW08u4JC-8NztRqqeXMcja-o7PNR-6/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/1g6USNLuSDkPVst82l_2aSwh7Sv8jSlZ2/view?usp=sharing",
   summary:
     "I'm a developer who builds and ships real apps. Two of my apps are live on Google Play, and I've built production mobile apps, REST APIs and ML-powered systems. I like turning ideas into software people actually use.",
 };
